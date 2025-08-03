@@ -1,0 +1,129 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>FPB TURBO GHARDAIA</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#007bff">
+    <style>
+        body { font-family: Arial, sans-serif; margin:0; background:#f8f9fa; }
+        header { background:#007bff; color:white; text-align:center; padding:15px; font-size:22px; }
+        #datetime { font-size:14px; color:white; }
+        nav { display:flex; justify-content:space-around; background:#0056b3; padding:10px; }
+        nav button { background:white; border:none; padding:10px; border-radius:5px; cursor:pointer; }
+        .page { display:none; padding:15px; }
+        .page.active { display:block; }
+        .item { background:white; padding:10px; border:1px solid #ddd; border-radius:5px; margin:5px 0; }
+        #modal { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); display:none; justify-content:center; align-items:center; }
+        #modal.active { display:flex; }
+        #modalContent { background:white; padding:20px; border-radius:10px; width:300px; }
+        input, select, button { width:100%; padding:8px; margin:5px 0; }
+    </style>
+</head>
+<body>
+
+    <!-- ✅ شاشة تسجيل الدخول -->
+    <div id="loginScreen" class="page active">
+        <h2>🔐 تسجيل الدخول</h2>
+        <input type="password" id="loginPass" placeholder="كلمة المرور (1234)">
+        <button onclick="checkLogin()">دخول</button>
+        <p id="loginError" style="color:red"></p>
+    </div>
+
+    <!-- ✅ رأس الصفحة -->
+    <header>
+        FPB TURBO GHARDAIA <br>
+        <span id="datetime"></span>
+    </header>
+
+    <!-- ✅ شريط التنقل -->
+    <nav>
+        <button onclick="showPage('home')">🏠 الرئيسية</button>
+        <button onclick="showPage('catalog')">📦 الكاتالوج</button>
+        <button onclick="showPage('sales')">🛒 المبيعات</button>
+        <button onclick="showPage('suppliers')">🚚 الموردين</button>
+        <button onclick="showPage('settings')">⚙️ الإعدادات</button>
+    </nav>
+
+    <!-- ✅ الصفحة الرئيسية -->
+    <div id="home" class="page">
+        <h2 data-key="welcome">مرحبًا بك في تطبيق FPB TURBO</h2>
+        <img src="assets/mechanic_turbo.png" alt="ميكانيكي" style="width:100%; max-width:300px;">
+    </div>
+
+    <!-- ✅ الكاتالوج -->
+    <div id="catalog" class="page">
+        <h3>📦 إدارة الكاتالوج</h3>
+        <input type="text" id="searchCatalog" placeholder="بحث عن طريق رقم/وصف/سيارة">
+        <button onclick="openCatalogModal()">➕ إضافة قطعة</button>
+        <div id="catalogList"></div>
+    </div>
+
+    <!-- ✅ المبيعات -->
+    <div id="sales" class="page">
+        <h3>🛒 إدارة المبيعات</h3>
+        <button onclick="openCustomerModal()">➕ إضافة عميل وبدء بيع</button>
+        <div id="salesList"></div>
+    </div>
+
+    <!-- ✅ الموردين -->
+    <div id="suppliers" class="page">
+        <h3>🚚 إدارة الموردين</h3>
+        <button onclick="openSupplierModal()">➕ إضافة مورد</button>
+        <div id="suppliersList"></div>
+    </div>
+
+    <!-- ✅ الإعدادات -->
+    <div id="settings" class="page">
+        <h3>⚙️ إعدادات التطبيق</h3>
+        <label>اللغة:</label>
+        <select onchange="changeLanguage(this.value)">
+            <option value="ar">🇩🇿 العربية</option>
+            <option value="en">🇬🇧 English</option>
+            <option value="fr">🇫🇷 Français</option>
+        </select>
+
+        <label>العملة:</label>
+        <select onchange="changeCurrency(this.value)">
+            <option value="DZD">DZD</option>
+            <option value="USD">USD</option>
+            <option value="EUR">EUR</option>
+        </select>
+
+        <label>التخزين:</label>
+        <select onchange="changeStorage(this.value)">
+            <option value="local">📱 ذاكرة الهاتف</option>
+            <option value="sd">💾 بطاقة SD</option>
+        </select>
+
+        <label>تغيير كلمة المرور:</label>
+        <input type="password" id="newPass" placeholder="كلمة مرور جديدة">
+        <button onclick="changePassword()">🔄 تغيير</button>
+    </div>
+
+    <!-- ✅ النافذة المنبثقة -->
+    <div id="modal">
+        <div id="modalContent">
+            <h3 id="modalTitle"></h3>
+            <div id="modalContentInner"></div>
+            <button onclick="closeModal()">❌ إغلاق</button>
+        </div>
+    </div>
+
+    <!-- ✅ ربط السكربتات -->
+    <script src="translations.js"></script>
+    <script src="app.js"></script>
+
+    <!-- ✅ تسجيل Service Worker -->
+    <script>
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./service-worker.js')
+        .then(reg => console.log('✅ Service Worker مسجل:', reg))
+        .catch(err => console.error('❌ خطأ SW:', err));
+    }
+    </script>
+
+</body>
+</html>
+
